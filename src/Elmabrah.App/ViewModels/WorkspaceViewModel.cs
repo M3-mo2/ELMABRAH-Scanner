@@ -372,6 +372,7 @@ public sealed class WorkspaceViewModel : ViewModelBase
             }
 
             OnPropertyChanged(nameof(SelectedCount));
+            OnPropertyChanged(nameof(RecommendedReason));
             ShareCommand.NotifyCanExecuteChanged();
             OriginalSource = null;
             EnhancedSource = null;
@@ -412,8 +413,31 @@ public sealed class WorkspaceViewModel : ViewModelBase
     public ImageSource? OriginalSource
     {
         get => _originalSource;
-        private set => SetProperty(ref _originalSource, value);
+        private set
+        {
+            if (SetProperty(ref _originalSource, value))
+            {
+                OnPropertyChanged(nameof(SelectedSizeText));
+            }
+        }
     }
+
+    /// <summary>Gets the pixel dimensions of the selected source, formatted for the viewer strip.</summary>
+    public string SelectedSizeText
+    {
+        get
+        {
+            if (_originalSource is BitmapSource bitmap)
+            {
+                return bitmap.PixelWidth + " × " + bitmap.PixelHeight;
+            }
+
+            return string.Empty;
+        }
+    }
+
+    /// <summary>Gets the Arabic reason for the analyser recommendation of the selected image.</summary>
+    public string? RecommendedReason => SelectedItem?.Recommendation?.ArabicReason;
 
     /// <summary>Gets the full-size enhanced image shown by the viewer.</summary>
     public ImageSource? EnhancedSource
@@ -570,7 +594,10 @@ public sealed class WorkspaceViewModel : ViewModelBase
     /// <summary>Gets the command that shows only the enhanced image.</summary>
     public IRelayCommand ShowEnhancedCommand { get; }
 
-    /// <summary>Gets the command that chooses an operator by identifier.</summary>
+    /// <summary>
+    /// Gets the command that chooses an operator by identifier. Item templates reach it through
+    /// the ancestor DataContext so the algorithm cards stay presentational.
+    /// </summary>
     public IAsyncRelayCommand<string?> ChooseAlgorithmCommand { get; }
 
     /// <summary>Gets the command that closes the algorithms panel.</summary>
@@ -725,6 +752,7 @@ public sealed class WorkspaceViewModel : ViewModelBase
                 return;
             }
 
+            OnPropertyChanged(nameof(RecommendedReason));
             var name = EnhancementCatalog.ForKind(recommendation.Kind).ArabicName;
             RecommendationSummary = string.Format(Ar.RecommendationFormat, name, recommendation.ArabicReason);
             MarkRecommendation(recommendation.Kind);

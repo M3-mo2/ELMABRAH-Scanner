@@ -10,34 +10,100 @@
         WindowStartupLocation="CenterScreen"
         Language="ar-SA"
         FontFamily="{DynamicResource AppFontFamily}"
-        Background="{DynamicResource BackgroundBrush}"
+        Background="{DynamicResource BgBrush}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
-        TextOptions.TextFormattingMode="Ideal">
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <Window.Resources>
+        <Style x:Key="AnimatedToast" TargetType="Border" BasedOn="{StaticResource Toast}">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <TranslateTransform Y="8" />
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ToastService.IsVisible}" Value="True">
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                 To="1"
+                                                 Duration="0:0:0.16" />
+                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                 To="0"
+                                                 Duration="0:0:0.16" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                 To="0"
+                                                 Duration="0:0:0.16" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 
     <Grid FlowDirection="RightToLeft">
         <ContentControl Content="{Binding CurrentPage}" />
 
         <Grid FlowDirection="LeftToRight" IsHitTestVisible="False">
-            <Border Style="{StaticResource Toast}"
-                    HorizontalAlignment="Left"
+            <Border Style="{StaticResource AnimatedToast}"
+                    Width="{StaticResource ToastMaxWidth}"
+                    Padding="0"
+                    ClipToBounds="True"
+                    HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
                     Margin="{StaticResource Space24}"
                     Visibility="{Binding ToastService.IsVisible, Converter={StaticResource BoolToVisibility}}">
-                <StackPanel>
-                    <TextBlock Text="{Binding ToastService.Message}"
-                               Style="{StaticResource Body}"
-                               FlowDirection="RightToLeft"
-                               TextWrapping="Wrap" />
-                    <Button Content="{Binding ToastService.ActionLabel}"
-                            Command="{Binding ToastService.ActionCommand}"
-                            Style="{StaticResource GhostButton}"
-                            HorizontalAlignment="Left"
-                            Padding="{StaticResource PillPadding}"
-                            FontSize="{StaticResource FontSizeCaption}"
-                            Margin="{StaticResource TopSpace8}"
-                            Visibility="{Binding ToastService.HasAction, Converter={StaticResource BoolToVisibility}}" />
-                </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="{DynamicResource AccentBrush}"
+                            CornerRadius="2" />
+
+                    <Border Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Height="1"
+                            VerticalAlignment="Top"
+                            Margin="3,1,1,0"
+                            Background="{DynamicResource TopHighlightBrush}"
+                            Panel.ZIndex="5"
+                            IsHitTestVisible="False" />
+
+                    <StackPanel Grid.Column="1" Margin="14,16,16,16" FlowDirection="RightToLeft">
+                        <DockPanel LastChildFill="True">
+                            <ContentControl DockPanel.Dock="Right"
+                                            Style="{StaticResource Icon}"
+                                            Content="{StaticResource Icon.Check}"
+                                            Foreground="{DynamicResource AccentBrush}"
+                                            Margin="0,2,8,0" />
+                            <TextBlock Text="{Binding ToastService.Message}"
+                                       Style="{StaticResource Body}"
+                                       FlowDirection="RightToLeft"
+                                       TextWrapping="Wrap" />
+                        </DockPanel>
+                        <Button Content="{Binding ToastService.ActionLabel}"
+                                Command="{Binding ToastService.ActionCommand}"
+                                Style="{StaticResource GhostButton}"
+                                HorizontalAlignment="Right"
+                                Padding="{StaticResource PillPadding}"
+                                Margin="{StaticResource TopSpace8}"
+                                Visibility="{Binding ToastService.HasAction, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </Grid>
             </Border>
         </Grid>
     </Grid>

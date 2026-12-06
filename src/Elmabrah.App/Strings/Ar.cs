@@ -56,8 +56,10 @@ public static class Ar
     // Workspace — empty state.
 
     public const string EmptyWorkspace = "لم تُضف أي صورة بعد";
+    public const string EmptyWorkspaceHint = "استورد صورة أشعة للبدء، أو اسحبها إلى النافذة.";
     public const string EmptyImport = "استيراد صورة";
     public const string DicomNotSupported = "ملفات DICOM غير مدعومة.";
+    public const string Size = "المقاس";
 
     // Workspace — thumbnail status.
 

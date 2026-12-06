@@ -20,7 +20,7 @@
                        Margin="{StaticResource TopSpace24}" />
 
             <TextBlock Text="{x:Static strings:Ar.WelcomeCredit}"
-                       Style="{StaticResource Caption}"
+                       Style="{StaticResource CaptionSecondary}"
                        TextAlignment="Center"
                        Margin="{StaticResource TopSpace24}" />
 

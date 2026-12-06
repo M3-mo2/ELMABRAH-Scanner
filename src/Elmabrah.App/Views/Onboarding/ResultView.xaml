@@ -25,10 +25,9 @@
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0"
                                Text="{x:Static strings:Ar.Original}"
-                               Style="{StaticResource Body}"
-                               FontWeight="SemiBold" />
+                               Style="{StaticResource Subtitle}" />
                     <Border Grid.Row="1"
-                            Background="{DynamicResource SurfaceAltBrush}"
+                            Background="{DynamicResource PanelAltBrush}"
                             CornerRadius="{StaticResource CornerRadiusControl}"
                             Margin="{StaticResource TopSpace12}"
                             MinHeight="{StaticResource ResultImageMinHeight}">
@@ -47,10 +46,9 @@
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0"
                                Text="{x:Static strings:Ar.Enhanced}"
-                               Style="{StaticResource Body}"
-                               FontWeight="SemiBold" />
+                               Style="{StaticResource Subtitle}" />
                     <Border Grid.Row="1"
-                            Background="{DynamicResource SurfaceAltBrush}"
+                            Background="{DynamicResource PanelAltBrush}"
                             CornerRadius="{StaticResource CornerRadiusControl}"
                             Margin="{StaticResource TopSpace12}"
                             MinHeight="{StaticResource ResultImageMinHeight}">

@@ -51,7 +51,7 @@
                 Background="{DynamicResource BackgroundBrush}"
                 Opacity="0.94"
                 Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}">
-            <Border Style="{StaticResource Card}"
+            <Border Style="{StaticResource Sheet}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     MinWidth="{StaticResource OverlayCardMinWidth}">
@@ -60,10 +60,7 @@
                                Style="{StaticResource Body}"
                                TextAlignment="Center" />
                     <ProgressBar IsIndeterminate="True"
-                                 Height="{StaticResource ProgressHeight}"
-                                 Foreground="{DynamicResource AccentBrush}"
-                                 Background="{DynamicResource SurfaceAltBrush}"
-                                 BorderThickness="0"
+                                 Style="{StaticResource AccentProgressBar}"
                                  Margin="{StaticResource TopSpace24}" />
                     <Button Content="{x:Static strings:Ar.Cancel}"
                             Style="{StaticResource GhostButton}"

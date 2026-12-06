@@ -5,12 +5,16 @@
     <!-- Radii -->
 
     <sys:Double x:Key="RadiusDoubleControl">12</sys:Double>
-    <sys:Double x:Key="RadiusDoubleCard">16</sys:Double>
-    <sys:Double x:Key="RadiusDoublePanel">24</sys:Double>
+    <sys:Double x:Key="RadiusDoubleCard">14</sys:Double>
+    <sys:Double x:Key="RadiusDoublePanel">20</sys:Double>
     <CornerRadius x:Key="CornerRadiusControl">12</CornerRadius>
-    <CornerRadius x:Key="CornerRadiusCard">16</CornerRadius>
-    <CornerRadius x:Key="CornerRadiusPanel">24</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusCard">14</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusPanel">20</CornerRadius>
     <CornerRadius x:Key="CornerRadiusPill">24</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusTopBar">16</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusThumbnail">14</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusToast">14</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusSheet">20</CornerRadius>
 
     <!-- Spacing -->
 
@@ -28,28 +32,45 @@
     <Thickness x:Key="BottomBorderThickness">0,0,0,1</Thickness>
     <Thickness x:Key="BottomSpace8">0,0,0,8</Thickness>
     <Thickness x:Key="BottomSpace12">0,0,0,12</Thickness>
+    <Thickness x:Key="BottomSpace16">0,0,0,16</Thickness>
     <Thickness x:Key="BottomSpace24">0,0,0,24</Thickness>
     <Thickness x:Key="ButtonPadding">24,12</Thickness>
-    <Thickness x:Key="PillPadding">12,4</Thickness>
+    <Thickness x:Key="PillPadding">10,4</Thickness>
     <Thickness x:Key="CardPadding">24</Thickness>
     <Thickness x:Key="DropZonePadding">32</Thickness>
     <Thickness x:Key="WindowPadding">40</Thickness>
-    <Thickness x:Key="TopBarPadding">24,12</Thickness>
+    <Thickness x:Key="TopBarPadding">16</Thickness>
+    <Thickness x:Key="TopBarItemPadding">12,8</Thickness>
+    <Thickness x:Key="SheetPadding">24</Thickness>
+    <Thickness x:Key="ThumbnailPadding">4</Thickness>
+    <Thickness x:Key="ToastAccentThickness">3,0,0,0</Thickness>
+    <Thickness x:Key="TopHighlightThickness">1</Thickness>
 
     <!-- Measurements -->
 
     <sys:Double x:Key="IconSize">18</sys:Double>
+    <sys:Double x:Key="IconTopBarSize">22</sys:Double>
     <sys:Double x:Key="IconLargeSize">44</sys:Double>
     <sys:Double x:Key="ContentMaxWidth">760</sys:Double>
     <sys:Double x:Key="PrimaryButtonMinWidth">160</sys:Double>
     <sys:Double x:Key="IconButtonSize">36</sys:Double>
     <sys:Double x:Key="OverlayCardMinWidth">420</sys:Double>
     <sys:Double x:Key="ResultImageMinHeight">260</sys:Double>
-    <sys:Double x:Key="ToastMaxWidth">440</sys:Double>
+    <sys:Double x:Key="ToastMaxWidth">320</sys:Double>
     <sys:Double x:Key="ProgressHeight">6</sys:Double>
     <sys:Double x:Key="ScrollBarThickness">8</sys:Double>
     <sys:Double x:Key="StrokeThin">1</sys:Double>
+    <sys:Double x:Key="StrokeRing">1.6</sys:Double>
+    <sys:Double x:Key="ThumbnailCardWidth">132</sys:Double>
+    <sys:Double x:Key="ThumbnailCardHeight">104</sys:Double>
+    <sys:Double x:Key="TopBarHeight">76</sys:Double>
+    <sys:Double x:Key="StatusDotSize">6</sys:Double>
+    <sys:Double x:Key="DividerHandleSize">36</sys:Double>
+    <sys:Double x:Key="SheetWidthAlgorithms">380</sys:Double>
+    <sys:Double x:Key="SheetWidthProcess">420</sys:Double>
     <Thickness x:Key="StrokeThinThickness">1</Thickness>
+    <Thickness x:Key="StrokeRingThickness">1.6</Thickness>
+    <sys:Double x:Key="AccentRailWidth">2</sys:Double>
     <DoubleCollection x:Key="DropDashArray">4 3</DoubleCollection>
 
     <!-- Shared focus style -->
@@ -58,14 +79,14 @@
         <Setter Property="Template" Value="{x:Null}" />
     </Style>
 
-    <!-- Primary button -->
+    <!-- Primary button: accent gradient, white 95% label, 12 radius. -->
 
     <Style x:Key="PrimaryButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-        <Setter Property="Background" Value="{DynamicResource AccentDeepBrush}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PrimaryButtonGradient}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Padding" Value="{StaticResource ButtonPadding}" />
         <Setter Property="Cursor" Value="Hand" />
@@ -73,25 +94,78 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Root"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource CornerRadiusControl}"
-                            Padding="{TemplateBinding Padding}"
-                            SnapsToDevicePixels="True">
-                        <ContentPresenter HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"
-                                          RecognizesAccessKey="True" />
-                    </Border>
+                    <Grid>
+                        <Border x:Name="Base"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource CornerRadiusControl}"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="HoverLayer"
+                                Background="{DynamicResource PrimaryButtonHoverGradient}"
+                                CornerRadius="{StaticResource CornerRadiusControl}"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="PressLayer"
+                                Background="{DynamicResource PrimaryButtonPressedGradient}"
+                                CornerRadius="{StaticResource CornerRadiusControl}"
+                                Opacity="0"
+                                SnapsToDevicePixels="True" />
+                        <Border CornerRadius="{StaticResource CornerRadiusControl}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentBrush}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="1"
+                                                         Duration="0:0:0.16" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0"
+                                                         Duration="0:0:0.16" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentDeepBrush}" />
-                            <Setter TargetName="Root" Property="Opacity" Value="0.82" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressLayer"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="1"
+                                                         Duration="0:0:0.16" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressLayer"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0"
+                                                         Duration="0:0:0.16" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                            <Setter TargetName="Base" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="0" />
+                            <Setter TargetName="PressLayer" Property="Opacity" Value="0" />
                             <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                             <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
@@ -101,14 +175,15 @@
         </Setter>
     </Style>
 
-    <!-- Ghost button -->
+    <!-- Ghost button: hairline outline, secondary label, panel-alt hover. -->
 
     <Style x:Key="GhostButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontWeight" Value="Regular" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryBrush}" />
         <Setter Property="Background" Value="{DynamicResource TransparentBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
         <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
         <Setter Property="Padding" Value="{StaticResource ButtonPadding}" />
         <Setter Property="Cursor" Value="Hand" />
@@ -129,8 +204,8 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Root" Property="Opacity" Value="0.82" />
@@ -166,7 +241,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource PanelAltBrush}" />
                             <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
@@ -186,44 +261,49 @@
     <!-- Card -->
 
     <Style x:Key="Card" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
         <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
         <Setter Property="CornerRadius" Value="{StaticResource CornerRadiusCard}" />
         <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+        <Setter Property="Effect" Value="{DynamicResource PanelShadow}" />
+    </Style>
+
+    <!-- Panel / sheet surface -->
+
+    <Style x:Key="PanelSurface" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
+        <Setter Property="CornerRadius" Value="{StaticResource CornerRadiusPanel}" />
+        <Setter Property="Effect" Value="{DynamicResource PanelShadow}" />
+    </Style>
+
+    <Style x:Key="Sheet" TargetType="Border" BasedOn="{StaticResource PanelSurface}">
+        <Setter Property="CornerRadius" Value="{StaticResource CornerRadiusSheet}" />
+        <Setter Property="Padding" Value="{StaticResource SheetPadding}" />
     </Style>
 
     <!-- Pill -->
 
     <Style x:Key="Pill" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
         <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
         <Setter Property="CornerRadius" Value="{StaticResource CornerRadiusPill}" />
         <Setter Property="Padding" Value="{StaticResource PillPadding}" />
     </Style>
 
-    <!-- Section header -->
-
-    <Style x:Key="SectionHeader" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
-        <Setter Property="FontSize" Value="{DynamicResource FontSizeTitle}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-        <Setter Property="Language" Value="ar-SA" />
-        <Setter Property="Margin" Value="{StaticResource BottomSpace12}" />
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
-    </Style>
-
-    <!-- Toast -->
+    <!-- Toast surface -->
 
     <Style x:Key="Toast" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
         <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
-        <Setter Property="CornerRadius" Value="{StaticResource CornerRadiusControl}" />
+        <Setter Property="CornerRadius" Value="{StaticResource CornerRadiusToast}" />
         <Setter Property="Padding" Value="{StaticResource Space16}" />
         <Setter Property="MaxWidth" Value="{StaticResource ToastMaxWidth}" />
+        <Setter Property="Effect" Value="{DynamicResource PanelShadow}" />
     </Style>
 
     <!-- Thin scroll bar -->
@@ -254,7 +334,7 @@
                                 <Thumb>
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
-                                            <Border Background="{DynamicResource BorderBrush}"
+                                            <Border Background="{DynamicResource HairlineBrush}"
                                                     CornerRadius="{StaticResource CornerRadiusControl}" />
                                         </ControlTemplate>
                                     </Thumb.Template>
@@ -306,12 +386,19 @@
         </Setter>
     </Style>
 
-    <!-- Top bar item -->
+    <Style x:Key="TopBarIcon" TargetType="ContentControl" BasedOn="{StaticResource Icon}">
+        <Setter Property="Width" Value="{StaticResource IconTopBarSize}" />
+        <Setter Property="Height" Value="{StaticResource IconTopBarSize}" />
+    </Style>
+
+    <!-- Top bar segment -->
 
     <Style x:Key="TopBarItem" TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
         <Setter Property="Background" Value="{DynamicResource TransparentBrush}" />
-        <Setter Property="Padding" Value="{StaticResource Space12}" />
+        <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
+        <Setter Property="Padding" Value="{StaticResource TopBarItemPadding}" />
+        <Setter Property="Margin" Value="6,0" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource NoFocusVisual}" />
         <Setter Property="Template">
@@ -326,8 +413,8 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
-                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource SecondaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Root" Property="Opacity" Value="0.82" />
@@ -345,9 +432,9 @@
     <!-- Dashed drop zone -->
 
     <Style x:Key="DropZoneButton" TargetType="Button">
-        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryBrush}" />
         <Setter Property="Padding" Value="{StaticResource DropZonePadding}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource NoFocusVisual}" />
@@ -368,7 +455,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Dash" Property="Fill" Value="{DynamicResource SurfaceAltBrush}" />
+                            <Setter TargetName="Dash" Property="Fill" Value="{DynamicResource PanelAltBrush}" />
                             <Setter TargetName="Dash" Property="Stroke" Value="{DynamicResource AccentBrush}" />
                             <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
                         </Trigger>
@@ -378,6 +465,64 @@
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Dash" Property="Opacity" Value="0.5" />
                             <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Determinate progress bar with the accent gradient. -->
+
+    <Style x:Key="AccentProgressBar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="{StaticResource ProgressHeight}" />
+        <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentProgressGradient}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid ClipToBounds="True">
+                        <Border x:Name="PART_Track"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True" />
+                        <Border x:Name="PART_Indicator"
+                                HorizontalAlignment="Left"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True" />
+                        <Grid x:Name="IndeterminateLayer"
+                              Visibility="Collapsed"
+                              ClipToBounds="True">
+                            <Border x:Name="IndeterminateBar"
+                                    Width="96"
+                                    HorizontalAlignment="Left"
+                                    Background="{DynamicResource AccentProgressGradient}"
+                                    CornerRadius="3"
+                                    SnapsToDevicePixels="True">
+                                <Border.RenderTransform>
+                                    <TranslateTransform X="-96" />
+                                </Border.RenderTransform>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsIndeterminate" Value="True">
+                            <Setter TargetName="PART_Indicator" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="IndeterminateLayer" Property="Visibility" Value="Visible" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <DoubleAnimation Storyboard.TargetName="IndeterminateBar"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                         From="-96"
+                                                         To="420"
+                                                         Duration="0:0:1.3" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

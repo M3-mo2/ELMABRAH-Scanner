@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:strings="clr-namespace:Elmabrah.App.Strings"
              xmlns:vm="clr-namespace:Elmabrah.App.ViewModels"
-             Background="{DynamicResource BackgroundBrush}"
+             Background="{DynamicResource BgBrush}"
              AllowDrop="True"
              PreviewKeyDown="OnPreviewKeyDown"
              DragOver="OnDragOver"
@@ -11,15 +11,11 @@
 
     <UserControl.Resources>
 
-        <Style x:Key="WorkspaceCaption" TargetType="TextBlock" BasedOn="{StaticResource Caption}">
-            <Setter Property="FontSize" Value="12" />
-        </Style>
-
         <Style x:Key="TabImport" TargetType="Button" BasedOn="{StaticResource TopBarItem}">
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ActiveTab}" Value="Import">
                     <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-                    <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -28,7 +24,7 @@
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ActiveTab}" Value="Algorithms">
                     <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-                    <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -37,7 +33,7 @@
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ActiveTab}" Value="Process">
                     <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-                    <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -46,7 +42,7 @@
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ActiveTab}" Value="Compare">
                     <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-                    <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -55,7 +51,7 @@
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ActiveTab}" Value="Export">
                     <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-                    <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -64,7 +60,7 @@
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ActiveTab}" Value="Share">
                     <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
-                    <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -77,22 +73,36 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Root"
-                                Background="{DynamicResource SurfaceBrush}"
-                                BorderBrush="{DynamicResource BorderBrush}"
-                                BorderThickness="{StaticResource StrokeThinThickness}"
-                                CornerRadius="{StaticResource CornerRadiusControl}"
-                                Padding="{StaticResource Space8}"
-                                SnapsToDevicePixels="True">
-                            <ContentPresenter />
-                        </Border>
+                        <Grid Width="{StaticResource ThumbnailCardWidth}"
+                              Height="{StaticResource ThumbnailCardHeight}">
+                            <Border x:Name="Root"
+                                    Background="{DynamicResource PanelBrush}"
+                                    BorderBrush="{DynamicResource HairlineBrush}"
+                                    BorderThickness="{StaticResource StrokeThinThickness}"
+                                    CornerRadius="{StaticResource CornerRadiusThumbnail}"
+                                    Padding="{StaticResource ThumbnailPadding}"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter />
+                            </Border>
+                            <Rectangle x:Name="SelectionRail"
+                                       Width="{StaticResource AccentRailWidth}"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Stretch"
+                                       Margin="0,14,0,14"
+                                       RadiusX="1"
+                                       RadiusY="1"
+                                       Fill="{DynamicResource AccentBrush}"
+                                       Visibility="Collapsed" />
+                        </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource PanelAltBrush}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+                                <Setter TargetName="Root" Property="BorderThickness" Value="{StaticResource StrokeRingThickness}" />
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftWashBrush}" />
+                                <Setter TargetName="SelectionRail" Property="Visibility" Value="Visible" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Root" Property="Opacity" Value="0.5" />
@@ -103,12 +113,61 @@
             </Setter>
         </Style>
 
+        <Style x:Key="StatusDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="{StaticResource StatusDotSize}" />
+            <Setter Property="Height" Value="{StaticResource StatusDotSize}" />
+            <Setter Property="Fill" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Done}">
+                    <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Failed}">
+                    <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Processing}">
+                    <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                 From="1"
+                                                 To="0.35"
+                                                 Duration="0:0:0.9" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="HoverStatus" TargetType="TextBlock" BasedOn="{StaticResource Micro}">
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
+                             Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Done}">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Processing}">
+                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Failed}">
+                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
         <Style x:Key="ViewerChip" TargetType="Button">
             <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
             <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
-            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
-            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource PanelAltBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
             <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
             <Setter Property="Padding" Value="12,6" />
             <Setter Property="Margin" Value="0,0,8,0" />
@@ -140,13 +199,13 @@
             </Setter>
         </Style>
 
-        <Style x:Key="AlgorithmButton" TargetType="Button">
+        <Style x:Key="AlgorithmCard" TargetType="Button">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
             <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
-            <Setter Property="Padding" Value="{StaticResource Space12}" />
-            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,10" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="FocusVisualStyle" Value="{StaticResource NoFocusVisual}" />
@@ -157,21 +216,23 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{StaticResource CornerRadiusControl}"
+                                CornerRadius="{StaticResource CornerRadiusCard}"
                                 Padding="{TemplateBinding Padding}"
                                 SnapsToDevicePixels="True">
                             <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource PanelAltBrush}" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource HairlineBrush}" />
                             </Trigger>
+                            <DataTrigger Binding="{Binding IsRecommended}" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource TealBrush}" />
+                            </DataTrigger>
                             <DataTrigger Binding="{Binding IsSelected}" Value="True">
                                 <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource SurfaceBrush}" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding IsRecommended}" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                <Setter TargetName="Root" Property="BorderThickness" Value="{StaticResource StrokeRingThickness}" />
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftWashBrush}" />
                             </DataTrigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Root" Property="Opacity" Value="0.82" />
@@ -182,15 +243,49 @@
             </Setter>
         </Style>
 
-        <Style x:Key="OverlayCard" TargetType="Border" BasedOn="{StaticResource Card}">
-            <Setter Property="CornerRadius" Value="{StaticResource CornerRadiusPanel}" />
-            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-            <Setter Property="Padding" Value="{StaticResource Space24}" />
-            <Setter Property="Effect">
-                <Setter.Value>
-                    <DropShadowEffect Color="Black" BlurRadius="18" ShadowDepth="4" Opacity="0.35" />
-                </Setter.Value>
-            </Setter>
+        <Style x:Key="StageDotLoading" TargetType="Ellipse">
+            <Setter Property="Width" Value="8" />
+            <Setter Property="Height" Value="8" />
+            <Setter Property="Fill" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ProcessStageText}" Value="{x:Static strings:Ar.ProcessingImage}">
+                    <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ProcessStageText}" Value="{x:Static strings:Ar.ProcessingEnhance}">
+                    <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ProcessStageText}" Value="{x:Static strings:Ar.ProcessingPrepare}">
+                    <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StageDotAnalyzing" TargetType="Ellipse">
+            <Setter Property="Width" Value="8" />
+            <Setter Property="Height" Value="8" />
+            <Setter Property="Fill" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ProcessStageText}" Value="{x:Static strings:Ar.ProcessingEnhance}">
+                    <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ProcessStageText}" Value="{x:Static strings:Ar.ProcessingPrepare}">
+                    <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StageDotPreparing" TargetType="Ellipse">
+            <Setter Property="Width" Value="8" />
+            <Setter Property="Height" Value="8" />
+            <Setter Property="Fill" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ProcessStageText}" Value="{x:Static strings:Ar.ProcessingPrepare}">
+                    <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
     </UserControl.Resources>
@@ -201,21 +296,32 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Top bar -->
+        <!-- Floating top bar pill -->
         <Border Grid.Row="0"
-                Background="{DynamicResource SurfaceBrush}"
-                BorderBrush="{DynamicResource BorderBrush}"
-                BorderThickness="{StaticResource BottomBorderThickness}"
-                Padding="{StaticResource TopBarPadding}">
+                Height="{StaticResource TopBarHeight}"
+                Margin="{StaticResource Space16}"
+                HorizontalAlignment="Center"
+                Background="{DynamicResource ElevatedBrush}"
+                BorderBrush="{DynamicResource HairlineBrush}"
+                BorderThickness="{StaticResource StrokeThinThickness}"
+                CornerRadius="{StaticResource CornerRadiusTopBar}"
+                Effect="{DynamicResource PanelShadow}">
             <Grid>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border Height="1"
+                        Margin="16,1,16,0"
+                        VerticalAlignment="Top"
+                        Background="{DynamicResource TopHighlightBrush}"
+                        Panel.ZIndex="5"
+                        IsHitTestVisible="False" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Button Style="{StaticResource TabImport}" Command="{Binding ImportCommand}">
                         <StackPanel>
-                            <ContentControl Style="{StaticResource Icon}"
+                            <ContentControl Style="{StaticResource TopBarIcon}"
                                             Content="{StaticResource Icon.Import}"
                                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
                             <TextBlock Text="{x:Static strings:Ar.Import}"
-                                       Style="{StaticResource WorkspaceCaption}"
+                                       Style="{StaticResource Caption}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
                                        TextAlignment="Center"
                                        Margin="{StaticResource TopSpace4}" />
@@ -224,11 +330,11 @@
 
                     <Button Style="{StaticResource TabAlgorithms}" Command="{Binding AlgorithmsCommand}">
                         <StackPanel>
-                            <ContentControl Style="{StaticResource Icon}"
+                            <ContentControl Style="{StaticResource TopBarIcon}"
                                             Content="{StaticResource Icon.Algorithms}"
                                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
                             <TextBlock Text="{x:Static strings:Ar.Algorithms}"
-                                       Style="{StaticResource WorkspaceCaption}"
+                                       Style="{StaticResource Caption}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
                                        TextAlignment="Center"
                                        Margin="{StaticResource TopSpace4}" />
@@ -237,11 +343,11 @@
 
                     <Button Style="{StaticResource TabProcess}" Command="{Binding ProcessCommand}">
                         <StackPanel>
-                            <ContentControl Style="{StaticResource Icon}"
+                            <ContentControl Style="{StaticResource TopBarIcon}"
                                             Content="{StaticResource Icon.Process}"
                                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
                             <TextBlock Text="{x:Static strings:Ar.Process}"
-                                       Style="{StaticResource WorkspaceCaption}"
+                                       Style="{StaticResource Caption}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
                                        TextAlignment="Center"
                                        Margin="{StaticResource TopSpace4}" />
@@ -250,11 +356,11 @@
 
                     <Button Style="{StaticResource TabCompare}" Command="{Binding CompareCommand}">
                         <StackPanel>
-                            <ContentControl Style="{StaticResource Icon}"
+                            <ContentControl Style="{StaticResource TopBarIcon}"
                                             Content="{StaticResource Icon.Compare}"
                                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
                             <TextBlock Text="{x:Static strings:Ar.Compare}"
-                                       Style="{StaticResource WorkspaceCaption}"
+                                       Style="{StaticResource Caption}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
                                        TextAlignment="Center"
                                        Margin="{StaticResource TopSpace4}" />
@@ -263,11 +369,11 @@
 
                     <Button Style="{StaticResource TabExport}" Command="{Binding ExportCommand}">
                         <StackPanel>
-                            <ContentControl Style="{StaticResource Icon}"
+                            <ContentControl Style="{StaticResource TopBarIcon}"
                                             Content="{StaticResource Icon.Export}"
                                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
                             <TextBlock Text="{x:Static strings:Ar.Export}"
-                                       Style="{StaticResource WorkspaceCaption}"
+                                       Style="{StaticResource Caption}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
                                        TextAlignment="Center"
                                        Margin="{StaticResource TopSpace4}" />
@@ -276,137 +382,126 @@
 
                     <Button Style="{StaticResource TabShare}" Command="{Binding ShareCommand}">
                         <StackPanel>
-                            <ContentControl Style="{StaticResource Icon}"
+                            <ContentControl Style="{StaticResource TopBarIcon}"
                                             Content="{StaticResource Icon.Share}"
                                             Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
                             <TextBlock Text="{x:Static strings:Ar.Share}"
-                                       Style="{StaticResource WorkspaceCaption}"
+                                       Style="{StaticResource Caption}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
                                        TextAlignment="Center"
                                        Margin="{StaticResource TopSpace4}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
-
-                <TextBlock Text="{x:Static strings:Ar.DicomNotSupported}"
-                           Style="{StaticResource WorkspaceCaption}"
-                           HorizontalAlignment="Left"
-                           VerticalAlignment="Center"
-                           Margin="{StaticResource Space12}" />
             </Grid>
         </Border>
 
         <!-- Rail and viewer -->
-        <Grid Grid.Row="1" Margin="{StaticResource Space12}">
+        <Grid Grid.Row="1" Margin="16,0,16,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="148" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <Border Grid.Column="0"
-                    Background="{DynamicResource SurfaceBrush}"
-                    BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="{StaticResource StrokeThinThickness}"
-                    CornerRadius="{StaticResource CornerRadiusCard}"
-                    Padding="{StaticResource Space8}"
-                    Margin="0,0,0,0">
-                <ListBox x:Name="ImageList"
-                         ItemsSource="{Binding Images}"
-                         SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-                         SelectionMode="Extended"
-                         Background="Transparent"
-                         BorderThickness="0"
-                         Padding="0"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                         ScrollViewer.VerticalScrollBarVisibility="Auto"
-                         ItemContainerStyle="{StaticResource RailItem}"
-                         SelectionChanged="OnImageSelectionChanged"
-                         PreviewMouseLeftButtonDown="OnListPreviewMouseLeftButtonDown"
-                         PreviewMouseLeftButtonUp="OnListPreviewMouseLeftButtonUp"
-                         PreviewMouseMove="OnListPreviewMouseMove">
-                    <ListBox.Resources>
-                        <Style TargetType="ScrollBar" BasedOn="{StaticResource ThinScrollBar}" />
-                    </ListBox.Resources>
-                    <ListBox.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel />
-                        </ItemsPanelTemplate>
-                    </ListBox.ItemsPanel>
-                    <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type vm:WorkspaceImageItem}">
-                            <StackPanel>
-                                <Border Height="84"
-                                        Background="{DynamicResource SurfaceAltBrush}"
-                                        CornerRadius="8"
-                                        ClipToBounds="True">
-                                    <Image Source="{Binding Thumbnail}" Stretch="Uniform" />
-                                </Border>
-                                <TextBlock Text="{Binding FileName}"
-                                           FlowDirection="LeftToRight"
-                                           TextAlignment="Left"
-                                           TextTrimming="CharacterEllipsis"
-                                           FontSize="11"
-                                           Foreground="{DynamicResource TextBrush}"
-                                           ToolTip="{Binding SourcePath}"
-                                           Margin="{StaticResource TopSpace4}" />
-                                <Grid Margin="{StaticResource TopSpace4}">
-                                    <Border HorizontalAlignment="Left"
-                                            CornerRadius="8"
-                                            BorderThickness="{StaticResource StrokeThinThickness}"
-                                            Padding="8,2">
-                                        <Border.Style>
-                                            <Style TargetType="Border">
-                                                <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
-                                                <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Processing}">
-                                                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Done}">
-                                                        <Setter Property="BorderBrush" Value="{DynamicResource MutedBrush}" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Status}" Value="{x:Static vm:WorkspaceStatus.Failed}">
-                                                        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Border.Style>
-                                        <TextBlock Text="{Binding StatusText}"
-                                                   FontSize="11"
-                                                   FlowDirection="RightToLeft"
-                                                   Foreground="{DynamicResource TextBrush}" />
+                    Style="{StaticResource PanelSurface}"
+                    Padding="{StaticResource Space8}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border Height="1"
+                            Margin="8,0,8,0"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource TopHighlightBrush}"
+                            Panel.ZIndex="5"
+                            IsHitTestVisible="False" />
+
+                    <ListBox x:Name="ImageList"
+                             Grid.Row="0"
+                             ItemsSource="{Binding Images}"
+                             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                             SelectionMode="Extended"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Padding="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                             ItemContainerStyle="{StaticResource RailItem}"
+                             SelectionChanged="OnImageSelectionChanged"
+                             PreviewMouseLeftButtonDown="OnListPreviewMouseLeftButtonDown"
+                             PreviewMouseLeftButtonUp="OnListPreviewMouseLeftButtonUp"
+                             PreviewMouseMove="OnListPreviewMouseMove">
+                        <ListBox.Resources>
+                            <Style TargetType="ScrollBar" BasedOn="{StaticResource ThinScrollBar}" />
+                        </ListBox.Resources>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:WorkspaceImageItem}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Border Grid.Row="0"
+                                            Margin="0,0,0,4"
+                                            Background="{DynamicResource PanelAltBrush}"
+                                            CornerRadius="10"
+                                            ClipToBounds="True">
+                                        <Grid>
+                                            <Image Source="{Binding Thumbnail}"
+                                                   Stretch="Uniform" />
+                                            <TextBlock Text="{Binding StatusText}"
+                                                       Style="{StaticResource HoverStatus}"
+                                                       HorizontalAlignment="Left"
+                                                       VerticalAlignment="Bottom"
+                                                       Margin="4" />
+                                        </Grid>
                                     </Border>
 
-                                    <Border HorizontalAlignment="Right"
-                                            MaxWidth="78"
-                                            CornerRadius="8"
-                                            BorderBrush="{DynamicResource AccentBrush}"
-                                            BorderThickness="{StaticResource StrokeThinThickness}"
-                                            Background="{DynamicResource SurfaceBrush}"
-                                            Padding="6,2"
-                                            Visibility="{Binding HasOperatorBadge, Converter={StaticResource BoolToVisibility}}">
-                                        <TextBlock Text="{Binding OperatorBadge}"
-                                                   FontSize="10"
-                                                   FlowDirection="RightToLeft"
+                                    <Grid Grid.Row="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Ellipse Grid.Column="0"
+                                                 Style="{StaticResource StatusDot}"
+                                                 Margin="0,0,6,0" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding FileName}"
+                                                   Style="{StaticResource Caption}"
+                                                   FlowDirection="LeftToRight"
+                                                   TextAlignment="Left"
                                                    TextTrimming="CharacterEllipsis"
-                                                   Foreground="{DynamicResource AccentBrush}" />
-                                    </Border>
+                                                   ToolTip="{Binding SourcePath}" />
+                                    </Grid>
                                 </Grid>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Grid.Row="1"
+                               Text="{x:Static strings:Ar.DicomNotSupported}"
+                               Style="{StaticResource Micro}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Margin="{StaticResource TopSpace8}" />
+                </Grid>
             </Border>
 
             <Border Grid.Column="1"
-                    Style="{StaticResource Card}"
+                    Style="{StaticResource PanelSurface}"
                     Padding="0"
-                    Margin="{StaticResource Space12}">
-                <Border.Effect>
-                    <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="3" Opacity="0.32" />
-                </Border.Effect>
+                    Margin="12,0,0,0">
                 <Grid x:Name="ViewerRoot"
-                      Background="{DynamicResource SurfaceAltBrush}"
+                      Background="{DynamicResource PanelBrush}"
                       FlowDirection="LeftToRight"
                       ClipToBounds="True"
                       SizeChanged="OnViewerSizeChanged"
@@ -427,49 +522,79 @@
                         </Canvas>
                     </Canvas>
 
+                    <Rectangle IsHitTestVisible="False"
+                               FlowDirection="LeftToRight">
+                        <Rectangle.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#00000000" Offset="0.55" />
+                                <GradientStop Color="#40000000" Offset="1" />
+                            </RadialGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+
+                    <Border Height="1"
+                            VerticalAlignment="Top"
+                            Margin="16,1,16,0"
+                            Background="{DynamicResource TopHighlightBrush}"
+                            Panel.ZIndex="5"
+                            IsHitTestVisible="False" />
+
                     <Canvas x:Name="OverlayCanvas" IsHitTestVisible="False">
                         <Rectangle x:Name="DividerRectangle"
                                    Width="2"
                                    Fill="{DynamicResource AccentBrush}" />
                         <Border x:Name="DividerHandle"
-                                Width="10"
-                                Height="48"
+                                Width="{StaticResource DividerHandleSize}"
+                                Height="{StaticResource DividerHandleSize}"
                                 Background="{DynamicResource AccentBrush}"
-                                CornerRadius="5" />
+                                CornerRadius="18">
+                            <Canvas Width="36" Height="36">
+                                <Path Data="M21,10 L15,18 L21,26"
+                                      Stroke="{DynamicResource HandleGlyphBrush}"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+                                <Path Data="M15,10 L21,18 L15,26"
+                                      Stroke="{DynamicResource HandleGlyphBrush}"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+                            </Canvas>
+                        </Border>
                     </Canvas>
 
                     <Border x:Name="OriginalTag"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Top"
                             Margin="{StaticResource Space16}"
-                            Background="{DynamicResource SurfaceBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
+                            Background="{DynamicResource PanelAltBrush}"
+                            BorderBrush="{DynamicResource HairlineBrush}"
                             BorderThickness="{StaticResource StrokeThinThickness}"
-                            CornerRadius="8"
-                            Padding="10,4">
+                            CornerRadius="{StaticResource CornerRadiusPill}"
+                            Padding="{StaticResource PillPadding}">
                         <TextBlock Text="{x:Static strings:Ar.Original}"
-                                   Style="{StaticResource WorkspaceCaption}"
-                                   Foreground="{DynamicResource TextBrush}" />
+                                   Style="{StaticResource Caption}"
+                                   Foreground="{DynamicResource SecondaryBrush}" />
                     </Border>
 
                     <Border x:Name="EnhancedTag"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
                             Margin="{StaticResource Space16}"
-                            Background="{DynamicResource SurfaceBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
+                            Background="{DynamicResource AccentSoftBrush}"
+                            BorderBrush="{DynamicResource AccentBrush}"
                             BorderThickness="{StaticResource StrokeThinThickness}"
-                            CornerRadius="8"
-                            Padding="10,4">
+                            CornerRadius="{StaticResource CornerRadiusPill}"
+                            Padding="{StaticResource PillPadding}">
                         <TextBlock Text="{x:Static strings:Ar.Enhanced}"
-                                   Style="{StaticResource WorkspaceCaption}"
-                                   Foreground="{DynamicResource TextBrush}" />
+                                   Style="{StaticResource Caption}"
+                                   Foreground="{DynamicResource AccentBrush}" />
                     </Border>
 
                     <StackPanel Orientation="Horizontal"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Bottom"
-                                Margin="{StaticResource Space16}"
+                                Margin="16,16,16,66"
                                 Visibility="{Binding HasImages, Converter={StaticResource BoolToVisibility}}">
                         <Button Content="{x:Static strings:Ar.Compare}"
                                 Command="{Binding ShowCompareCommand}">
@@ -518,182 +643,324 @@
                                 Click="OnActualSizeClick" />
                     </StackPanel>
 
-                    <Border x:Name="EmptyState"
-                            Background="{DynamicResource SurfaceAltBrush}"
-                            Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
-                        <Border Style="{StaticResource OverlayCard}"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                MinWidth="360">
-                            <StackPanel>
-                                <ContentControl Style="{StaticResource Icon}"
-                                                Content="{StaticResource Icon.Image}"
-                                                Width="{StaticResource IconLargeSize}"
-                                                Height="{StaticResource IconLargeSize}"
-                                                Foreground="{DynamicResource AccentBrush}"
-                                                HorizontalAlignment="Center" />
-                                <TextBlock Text="{x:Static strings:Ar.EmptyWorkspace}"
-                                           Style="{StaticResource Body}"
-                                           TextAlignment="Center"
-                                           Margin="{StaticResource TopSpace16}" />
-                                <Button Content="{x:Static strings:Ar.EmptyImport}"
-                                        Style="{StaticResource PrimaryButton}"
-                                        Command="{Binding ImportCommand}"
-                                        HorizontalAlignment="Center"
-                                        MinWidth="{StaticResource PrimaryButtonMinWidth}"
-                                        Margin="{StaticResource TopSpace24}" />
+                    <Border HorizontalAlignment="Stretch"
+                            VerticalAlignment="Bottom"
+                            Margin="{StaticResource Space12}"
+                            Background="{DynamicResource ElevatedBrush}"
+                            BorderBrush="{DynamicResource HairlineBrush}"
+                            BorderThickness="{StaticResource StrokeThinThickness}"
+                            CornerRadius="{StaticResource CornerRadiusControl}"
+                            Padding="12,8"
+                            Visibility="{Binding HasImages, Converter={StaticResource BoolToVisibility}}">
+                        <Grid>
+                            <TextBlock Text="{Binding SelectedItem.FileName}"
+                                       Style="{StaticResource Caption}"
+                                       FlowDirection="LeftToRight"
+                                       TextAlignment="Left"
+                                       TextTrimming="CharacterEllipsis"
+                                       HorizontalAlignment="Left" />
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Right">
+                                <TextBlock Text="{x:Static strings:Ar.Size}"
+                                           Style="{StaticResource Caption}"
+                                           Foreground="{DynamicResource MutedBrush}"
+                                           Margin="0,0,8,0" />
+                                <TextBlock Text="{Binding SelectedSizeText}"
+                                           Style="{StaticResource Numeric}"
+                                           FlowDirection="LeftToRight" />
                             </StackPanel>
-                        </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="EmptyState"
+                            Background="{DynamicResource PanelBrush}"
+                            Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    MaxWidth="420">
+                            <Viewbox Width="140" Height="140" HorizontalAlignment="Center">
+                                <Canvas Width="120" Height="120">
+                                    <Ellipse Width="96" Height="96"
+                                             Canvas.Left="12"
+                                             Canvas.Top="12"
+                                             Fill="{DynamicResource AccentGlowBrush}" />
+                                    <Path Data="M18,16 H102 V88 H18 Z"
+                                          Stroke="{DynamicResource SecondaryBrush}"
+                                          StrokeThickness="2"
+                                          Fill="Transparent" />
+                                    <Path Data="M60,28 V76 M36,52 H84"
+                                          Stroke="{DynamicResource AccentBrush}"
+                                          StrokeThickness="2"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round" />
+                                    <Ellipse Width="8" Height="8"
+                                             Canvas.Left="56"
+                                             Canvas.Top="48"
+                                             Fill="{DynamicResource AccentBrush}" />
+                                </Canvas>
+                            </Viewbox>
+
+                            <TextBlock Text="{x:Static strings:Ar.EmptyWorkspace}"
+                                       Style="{StaticResource Subtitle}"
+                                       TextAlignment="Center"
+                                       Margin="{StaticResource TopSpace16}" />
+                            <TextBlock Text="{x:Static strings:Ar.EmptyWorkspaceHint}"
+                                       Style="{StaticResource Body}"
+                                       Foreground="{DynamicResource MutedBrush}"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       Margin="{StaticResource TopSpace8}" />
+                            <Button Content="{x:Static strings:Ar.EmptyImport}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding ImportCommand}"
+                                    HorizontalAlignment="Center"
+                                    MinWidth="{StaticResource PrimaryButtonMinWidth}"
+                                    Margin="{StaticResource TopSpace24}" />
+                        </StackPanel>
                     </Border>
                 </Grid>
             </Border>
         </Grid>
 
-        <!-- Algorithms panel -->
+        <!-- Algorithms panel, a right-side sheet -->
         <Border Grid.Row="0"
                 Grid.RowSpan="2"
-                Background="{DynamicResource BackgroundBrush}"
-                Opacity="0.95"
+                Background="{DynamicResource BgBrush}"
+                Opacity="0.92"
                 Visibility="{Binding IsAlgorithmsOpen, Converter={StaticResource BoolToVisibility}}">
-            <Border Style="{StaticResource OverlayCard}"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Width="560"
-                    MaxHeight="680">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel>
-                        <TextBlock Text="{x:Static strings:Ar.AlgorithmPanelTitle}"
-                                   Style="{StaticResource Title}"
-                                   Margin="{StaticResource BottomSpace12}" />
-                        <TextBlock Text="{Binding RecommendationSummary}"
-                                   Style="{StaticResource Body}"
-                                   TextWrapping="Wrap"
-                                   Foreground="{DynamicResource MutedBrush}"
-                                   Margin="{StaticResource BottomSpace12}" />
+            <Border Style="{StaticResource Sheet}"
+                    Width="{StaticResource SheetWidthAlgorithms}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Stretch"
+                    Margin="{StaticResource Space16}">
+                <Grid>
+                    <Border Height="1"
+                            Margin="16,0,16,0"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource TopHighlightBrush}"
+                            Panel.ZIndex="5"
+                            IsHitTestVisible="False" />
 
-                        <ItemsControl ItemsSource="{Binding Algorithms}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:AlgorithmOption}">
-                                    <Button Style="{StaticResource AlgorithmButton}"
-                                            Command="{Binding DataContext.ChooseAlgorithmCommand, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
-                                            CommandParameter="{Binding Id}">
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                            </Grid.RowDefinitions>
-                                            <DockPanel Grid.Row="0" LastChildFill="True">
-                                                <Border DockPanel.Dock="Left"
-                                                        Background="{DynamicResource SurfaceAltBrush}"
-                                                        BorderBrush="{DynamicResource AccentBrush}"
-                                                        BorderThickness="{StaticResource StrokeThinThickness}"
-                                                        CornerRadius="8"
-                                                        Padding="8,2"
-                                                        Margin="8,0,0,0"
-                                                        Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVisibility}}">
-                                                    <TextBlock Text="{x:Static strings:Ar.RecommendedChip}"
-                                                               FontSize="11"
-                                                               Foreground="{DynamicResource AccentBrush}" />
-                                                </Border>
-                                                <TextBlock Text="{Binding Name}"
-                                                           Style="{StaticResource Body}"
-                                                           FontWeight="SemiBold" />
-                                            </DockPanel>
-                                            <TextBlock Grid.Row="1"
-                                                       Text="{Binding Description}"
-                                                       Style="{StaticResource WorkspaceCaption}"
-                                                       TextWrapping="Wrap"
-                                                       Margin="{StaticResource TopSpace4}" />
-                                        </Grid>
-                                    </Button>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{x:Static strings:Ar.AlgorithmPanelTitle}"
+                                       Style="{StaticResource Title}"
+                                       TextWrapping="Wrap"
+                                       Margin="{StaticResource BottomSpace8}" />
+                            <TextBlock Text="{Binding RecommendationSummary}"
+                                       Style="{StaticResource BodySecondary}"
+                                       TextWrapping="Wrap"
+                                       Margin="{StaticResource BottomSpace16}" />
 
-                        <Button Content="{x:Static strings:Ar.Close}"
-                                Style="{StaticResource GhostButton}"
-                                Command="{Binding CloseAlgorithmsCommand}"
-                                HorizontalAlignment="Center"
-                                MinWidth="{StaticResource PrimaryButtonMinWidth}"
-                                Margin="{StaticResource TopSpace16}" />
-                    </StackPanel>
-                </ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding Algorithms}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:AlgorithmOption}">
+                                        <Button Style="{StaticResource AlgorithmCard}"
+                                                Command="{Binding DataContext.ChooseAlgorithmCommand, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                                                CommandParameter="{Binding Id}">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+
+                                                <Grid Grid.Row="0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Grid Grid.Column="0"
+                                                          Width="18"
+                                                          Height="18"
+                                                          Margin="0,0,10,0"
+                                                          VerticalAlignment="Center">
+                                                        <Ellipse Width="16" Height="16" Fill="Transparent">
+                                                            <Ellipse.Style>
+                                                                <Style TargetType="Ellipse">
+                                                                    <Setter Property="Stroke" Value="{DynamicResource HairlineBrush}" />
+                                                                    <Setter Property="StrokeThickness" Value="{StaticResource StrokeRing}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Ellipse.Style>
+                                                        </Ellipse>
+                                                        <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentBrush}">
+                                                            <Ellipse.Style>
+                                                                <Style TargetType="Ellipse">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Ellipse.Style>
+                                                        </Ellipse>
+                                                    </Grid>
+
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding Name}"
+                                                               Style="{StaticResource Subtitle}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               VerticalAlignment="Center" />
+
+                                                    <Border Grid.Column="2"
+                                                            Background="{DynamicResource PanelAltBrush}"
+                                                            BorderBrush="{DynamicResource TealBrush}"
+                                                            BorderThickness="{StaticResource StrokeThinThickness}"
+                                                            CornerRadius="12"
+                                                            Padding="8,2"
+                                                            VerticalAlignment="Center"
+                                                            Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVisibility}}">
+                                                        <TextBlock Text="{x:Static strings:Ar.RecommendedChip}"
+                                                                   Style="{StaticResource Micro}"
+                                                                   Foreground="{DynamicResource TealBrush}" />
+                                                    </Border>
+                                                </Grid>
+
+                                                <TextBlock Grid.Row="1"
+                                                           Text="{Binding Description}"
+                                                           Style="{StaticResource CaptionSecondary}"
+                                                           TextWrapping="Wrap"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           MaxHeight="38"
+                                                           Margin="{StaticResource TopSpace4}" />
+
+                                                <TextBlock Grid.Row="2"
+                                                           Text="{Binding DataContext.RecommendedReason, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                                                           Style="{StaticResource Caption}"
+                                                           Foreground="{DynamicResource TealBrush}"
+                                                           TextWrapping="Wrap"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           MaxHeight="38"
+                                                           Margin="{StaticResource TopSpace4}"
+                                                           Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVisibility}}" />
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Button Content="{x:Static strings:Ar.Close}"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding CloseAlgorithmsCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="{StaticResource TopSpace16}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
             </Border>
         </Border>
 
-        <!-- Processing modal and progress -->
+        <!-- Process modal, a 420 wide sheet -->
         <Border Grid.Row="0"
                 Grid.RowSpan="2"
-                Background="{DynamicResource BackgroundBrush}"
-                Opacity="0.95"
+                Background="{DynamicResource BgBrush}"
+                Opacity="0.92"
                 Visibility="{Binding IsProcessDialogOpen, Converter={StaticResource BoolToVisibility}}">
-            <Border Style="{StaticResource OverlayCard}"
+            <Border Style="{StaticResource Sheet}"
+                    Width="{StaticResource SheetWidthProcess}"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    MinWidth="{StaticResource OverlayCardMinWidth}">
+                    VerticalAlignment="Center">
                 <Grid>
-                    <StackPanel Visibility="{Binding IsProcessChooserVisible, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{x:Static strings:Ar.ProcessDialogTitle}"
-                                   Style="{StaticResource Title}"
-                                   Margin="{StaticResource BottomSpace12}" />
-                        <RadioButton IsChecked="{Binding ProcessAll, Mode=TwoWay}"
-                                     GroupName="ProcessScope"
-                                     Foreground="{DynamicResource TextBrush}"
-                                     Margin="{StaticResource BottomSpace8}">
-                            <TextBlock Text="{Binding ProcessAllText}" Style="{StaticResource Body}" />
-                        </RadioButton>
-                        <RadioButton IsChecked="{Binding ProcessSelected, Mode=TwoWay}"
-                                     GroupName="ProcessScope"
-                                     Foreground="{DynamicResource TextBrush}"
-                                     Margin="{StaticResource BottomSpace8}">
-                            <TextBlock Text="{x:Static strings:Ar.ProcessSelectedOnly}" Style="{StaticResource Body}" />
-                        </RadioButton>
-                        <StackPanel Orientation="Horizontal"
-                                    HorizontalAlignment="Center"
-                                    Margin="{StaticResource TopSpace24}">
-                            <Button Content="{x:Static strings:Ar.Start}"
-                                    Style="{StaticResource PrimaryButton}"
-                                    Command="{Binding StartProcessCommand}"
-                                    MinWidth="{StaticResource PrimaryButtonMinWidth}" />
+                    <Border Height="1"
+                            Margin="16,0,16,0"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource TopHighlightBrush}"
+                            Panel.ZIndex="5"
+                            IsHitTestVisible="False" />
+
+                    <Grid>
+                        <StackPanel Visibility="{Binding IsProcessChooserVisible, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{x:Static strings:Ar.ProcessDialogTitle}"
+                                       Style="{StaticResource Title}"
+                                       Margin="{StaticResource BottomSpace12}" />
+                            <RadioButton IsChecked="{Binding ProcessAll, Mode=TwoWay}"
+                                         GroupName="ProcessScope"
+                                         Foreground="{DynamicResource TextBrush}"
+                                         Margin="{StaticResource BottomSpace8}">
+                                <TextBlock Text="{Binding ProcessAllText}" Style="{StaticResource Body}" />
+                            </RadioButton>
+                            <RadioButton IsChecked="{Binding ProcessSelected, Mode=TwoWay}"
+                                         GroupName="ProcessScope"
+                                         Foreground="{DynamicResource TextBrush}"
+                                         Margin="{StaticResource BottomSpace8}">
+                                <TextBlock Text="{x:Static strings:Ar.ProcessSelectedOnly}" Style="{StaticResource Body}" />
+                            </RadioButton>
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        Margin="{StaticResource TopSpace24}">
+                                <Button Content="{x:Static strings:Ar.Start}"
+                                        Style="{StaticResource PrimaryButton}"
+                                        Command="{Binding StartProcessCommand}"
+                                        MinWidth="{StaticResource PrimaryButtonMinWidth}" />
+                                <Button Content="{x:Static strings:Ar.Cancel}"
+                                        Style="{StaticResource GhostButton}"
+                                        Command="{Binding CancelProcessCommand}"
+                                        MinWidth="{StaticResource PrimaryButtonMinWidth}"
+                                        Margin="12,0,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{x:Static strings:Ar.ProcessDialogTitle}"
+                                       Style="{StaticResource Title}"
+                                       Margin="{StaticResource BottomSpace8}" />
+                            <TextBlock Text="{Binding ProcessCurrentName}"
+                                       Style="{StaticResource Caption}"
+                                       FlowDirection="LeftToRight"
+                                       TextAlignment="Left"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="{StaticResource BottomSpace12}" />
+
+                            <StackPanel Margin="{StaticResource BottomSpace12}">
+                                <DockPanel Margin="0,0,0,8">
+                                    <Ellipse DockPanel.Dock="Right"
+                                             Style="{StaticResource StageDotLoading}"
+                                             Margin="0,0,8,0" />
+                                    <TextBlock Text="{x:Static strings:Ar.ProcessingImage}"
+                                               Style="{StaticResource Body}" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <Ellipse DockPanel.Dock="Right"
+                                             Style="{StaticResource StageDotAnalyzing}"
+                                             Margin="0,0,8,0" />
+                                    <TextBlock Text="{x:Static strings:Ar.ProcessingEnhance}"
+                                               Style="{StaticResource Body}" />
+                                </DockPanel>
+                                <DockPanel>
+                                    <Ellipse DockPanel.Dock="Right"
+                                             Style="{StaticResource StageDotPreparing}"
+                                             Margin="0,0,8,0" />
+                                    <TextBlock Text="{x:Static strings:Ar.ProcessingPrepare}"
+                                               Style="{StaticResource Body}" />
+                                </DockPanel>
+                            </StackPanel>
+
+                            <ProgressBar Minimum="0"
+                                         Maximum="100"
+                                         Value="{Binding ProcessProgress, Mode=OneWay}"
+                                         Style="{StaticResource AccentProgressBar}"
+                                         Margin="{StaticResource TopSpace8}" />
+
+                            <TextBlock Text="{Binding ProcessCounterText}"
+                                       Style="{StaticResource Numeric}"
+                                       TextAlignment="Center"
+                                       Margin="{StaticResource TopSpace12}" />
+
                             <Button Content="{x:Static strings:Ar.Cancel}"
                                     Style="{StaticResource GhostButton}"
                                     Command="{Binding CancelProcessCommand}"
-                                    MinWidth="{StaticResource PrimaryButtonMinWidth}"
-                                    Margin="12,0,0,0" />
+                                    HorizontalAlignment="Right"
+                                    Margin="{StaticResource TopSpace24}" />
                         </StackPanel>
-                    </StackPanel>
-
-                    <StackPanel Visibility="{Binding IsProcessing, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{x:Static strings:Ar.ProcessDialogTitle}"
-                                   Style="{StaticResource Title}"
-                                   Margin="{StaticResource BottomSpace12}" />
-                        <TextBlock Text="{Binding ProcessCurrentName}"
-                                   Style="{StaticResource Mono}"
-                                   TextTrimming="CharacterEllipsis"
-                                   Margin="{StaticResource BottomSpace8}" />
-                        <TextBlock Text="{Binding ProcessStageText}"
-                                   Style="{StaticResource Body}"
-                                   TextAlignment="Center" />
-                        <ProgressBar Minimum="0"
-                                     Maximum="100"
-                                     Value="{Binding ProcessProgress, Mode=OneWay}"
-                                     Height="{StaticResource ProgressHeight}"
-                                     Foreground="{DynamicResource AccentBrush}"
-                                     Background="{DynamicResource SurfaceAltBrush}"
-                                     BorderThickness="0"
-                                     Margin="{StaticResource TopSpace16}" />
-                        <TextBlock Text="{Binding ProcessCounterText}"
-                                   Style="{StaticResource WorkspaceCaption}"
-                                   TextAlignment="Center"
-                                   Typography.NumeralAlignment="Tabular"
-                                   Margin="{StaticResource TopSpace8}" />
-                        <Button Content="{x:Static strings:Ar.Cancel}"
-                                Style="{StaticResource GhostButton}"
-                                Command="{Binding CancelProcessCommand}"
-                                HorizontalAlignment="Center"
-                                MinWidth="{StaticResource PrimaryButtonMinWidth}"
-                                Margin="{StaticResource TopSpace24}" />
-                    </StackPanel>
+                    </Grid>
                 </Grid>
             </Border>
         </Border>
