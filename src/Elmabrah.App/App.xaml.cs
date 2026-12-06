@@ -20,7 +20,7 @@ public partial class App : Application
         var navigation = new NavigationService();
         var toast = new ToastService();
 
-        var workspace = new WorkspaceViewModel();
+        var workspace = new WorkspaceViewModel(settings, dialogs, processing, toast);
         var onboarding = new OnboardingViewModel(
             settings,
             dialogs,

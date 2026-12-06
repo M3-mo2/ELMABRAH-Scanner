@@ -23,6 +23,12 @@ public interface IProcessingService
         IProgress<ProcessingStage>? progress,
         CancellationToken token);
 
+    /// <summary>Analyses one image from disk and returns the recommended operator.</summary>
+    /// <param name="path">The source file path. The file is only read.</param>
+    /// <param name="token">A token that cancels the analysis.</param>
+    /// <returns>The analyser recommendation with its formal Arabic reason.</returns>
+    Task<Recommendation> AnalyzeAsync(string path, CancellationToken token);
+
     /// <summary>Processes several images from disk, one after another.</summary>
     /// <param name="paths">The source file paths.</param>
     /// <param name="choice">The chosen operator, or <c>null</c> for automatic analysis.</param>

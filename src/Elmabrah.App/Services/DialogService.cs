@@ -69,7 +69,7 @@ public sealed class DialogService : IDialogService
     }
 
     /// <inheritdoc />
-    public string? Folder()
+    public string? Folder(string? initialPath = null)
     {
         using (var dialog = new Forms.FolderBrowserDialog
                {
@@ -77,6 +77,11 @@ public sealed class DialogService : IDialogService
                    ShowNewFolderButton = true
                })
         {
+            if (!string.IsNullOrWhiteSpace(initialPath) && Directory.Exists(initialPath))
+            {
+                dialog.SelectedPath = initialPath;
+            }
+
             return dialog.ShowDialog() == Forms.DialogResult.OK
                 ? dialog.SelectedPath
                 : null;

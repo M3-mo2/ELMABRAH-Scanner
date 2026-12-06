@@ -53,6 +53,64 @@ public static class Ar
 
     public const string WorkspacePlaceholder = "مساحة العمل قيد الإعداد";
 
+    // Workspace — empty state.
+
+    public const string EmptyWorkspace = "لم تُضف أي صورة بعد";
+    public const string EmptyImport = "استيراد صورة";
+    public const string DicomNotSupported = "ملفات DICOM غير مدعومة.";
+
+    // Workspace — thumbnail status.
+
+    public const string StatusReady = "جاهزة";
+    public const string StatusProcessing = "تُعالَج";
+    public const string StatusDone = "تمت";
+    public const string StatusFailed = "فشلت";
+
+    // Workspace — algorithms.
+
+    public const string AutoAlgorithm = "ذكي (توصية تلقائية)";
+    public const string AutoAlgorithmShort = "ذكي";
+    public const string AutoAlgorithmDescription = "يحلّل الصورة ويختار خوارزمية التحسين الأنسب تلقائياً.";
+    public const string AlgorithmPanelTitle = "اختيار خوارزمية التحسين";
+    public const string RecommendedChip = "موصى به";
+    public const string RecommendationFormat = "التوصية: {0} — {1}";
+    public const string RecommendationUnavailable = "تعذّر تحليل الصورة الحالية.";
+    public const string RecommendationNoImage = "اختر صورة لعرض التوصية.";
+    public const string AnalyzingRecommendation = "جارٍ تحليل الصورة…";
+    public const string Close = "إغلاق";
+
+    // Workspace — processing.
+
+    public const string ProcessDialogTitle = "المعالجة";
+    public const string ProcessAllFormat = "كل الصور ({0})";
+    public const string ProcessSelectedOnly = "الصورة المحددة فقط";
+    public const string Start = "بدء";
+    public const string ProcessCounterFormat = "{0} من {1}";
+    public const string ProcessComplete = "اكتملت المعالجة.";
+    public const string ImageProcessingFailedFormat = "تعذّرت معالجة الصورة: {0}";
+    public const string SelectionRequired = "اختر صورة واحدة على الأقل.";
+
+    // Workspace — export and share.
+
+    public const string ExportNoEnhanced = "لا توجد صور محسّنة للتصدير. عالج الصور أولاً.";
+    public const string ExportFailedFormat = "تعذّر تصدير الصورة: {0}";
+    public const string ExportResultFormat = "تم تصدير {0} من الصور إلى {1}.";
+    public const string OriginalFolders = "مجلدات الملفات الأصلية";
+    public const string ShowInFolder = "إظهار في المجلد";
+    public const string ShareNeedsEnhanced = "تتم المشاركة بعد معالجة الصورة أولاً.";
+    public const string ShareResultFormat = "تم نسخ «{0}» إلى الحافظة.";
+    public const string ShareFailed = "تعذّر نسخ الملف إلى الحافظة.";
+
+    // Workspace — import feedback.
+
+    public const string DroppedNotImageFormat = "الملف «{0}» ليس صورة مدعومة.";
+    public const string ImportFailedFormat = "تعذّر استيراد الصورة: {0}";
+
+    // Workspace — viewer controls.
+
+    public const string FitImage = "ملاءمة";
+    public const string ActualSize = "1:1";
+
     // Dialog titles and filters.
 
     public const string OpenImageTitle = "اختيار صورة أشعة";

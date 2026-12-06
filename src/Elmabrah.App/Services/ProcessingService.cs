@@ -13,6 +13,8 @@ namespace Elmabrah.App.Services;
 public sealed class ProcessingService : IProcessingService
 {
     private readonly EnhancementPipeline _pipeline;
+    private readonly RadiographAnalyzer _analyzer;
+    private readonly MagickStatisticsReader _statistics;
 
     /// <summary>Initializes a new instance of the <see cref="ProcessingService"/> class.</summary>
     public ProcessingService()
@@ -25,6 +27,8 @@ public sealed class ProcessingService : IProcessingService
     public ProcessingService(EnhancementPipeline pipeline)
     {
         _pipeline = pipeline ?? throw new ArgumentNullException(nameof(pipeline));
+        _analyzer = new RadiographAnalyzer();
+        _statistics = new MagickStatisticsReader();
     }
 
     /// <inheritdoc />
@@ -40,6 +44,28 @@ public sealed class ProcessingService : IProcessingService
         }
 
         return ProcessFileAsync(path, choice, progress, token);
+    }
+
+    /// <inheritdoc />
+    public Task<Recommendation> AnalyzeAsync(string path, CancellationToken token)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            throw new ArgumentException("A source path is required.", nameof(path));
+        }
+
+        return Task.Run(
+            () =>
+            {
+                token.ThrowIfCancellationRequested();
+                using (var image = new global::ImageMagick.MagickImage(path))
+                {
+                    token.ThrowIfCancellationRequested();
+                    var stats = _statistics.Read(image);
+                    return _analyzer.Recommend(stats);
+                }
+            },
+            token);
     }
 
     /// <inheritdoc />

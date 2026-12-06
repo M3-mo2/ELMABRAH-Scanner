@@ -23,6 +23,7 @@ public interface IDialogService
     bool Confirm(string message, string title);
 
     /// <summary>Opens a folder picker.</summary>
+    /// <param name="initialPath">An optional folder selected when the picker opens.</param>
     /// <returns>The chosen folder, or <c>null</c> when the dialog is cancelled.</returns>
-    string? Folder();
+    string? Folder(string? initialPath = null);
 }

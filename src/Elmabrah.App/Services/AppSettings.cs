@@ -52,6 +52,46 @@ public sealed class AppSettings : IAppSettings
     }
 
     /// <inheritdoc />
+    public string? PreferredOperatorId
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _data.PreferredOperatorId;
+            }
+        }
+
+        set
+        {
+            lock (_gate)
+            {
+                _data.PreferredOperatorId = string.IsNullOrWhiteSpace(value) ? null : value;
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public string? LastExportFolder
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _data.LastExportFolder;
+            }
+        }
+
+        set
+        {
+            lock (_gate)
+            {
+                _data.LastExportFolder = string.IsNullOrWhiteSpace(value) ? null : value;
+            }
+        }
+    }
+
+    /// <inheritdoc />
     public void Save()
     {
         lock (_gate)
@@ -113,5 +153,11 @@ public sealed class AppSettings : IAppSettings
     {
         [JsonProperty("onboardingCompleted")]
         public bool OnboardingCompleted { get; set; }
+
+        [JsonProperty("preferredOperatorId")]
+        public string? PreferredOperatorId { get; set; }
+
+        [JsonProperty("lastExportFolder")]
+        public string? LastExportFolder { get; set; }
     }
 }

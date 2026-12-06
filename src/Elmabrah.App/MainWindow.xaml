@@ -24,10 +24,20 @@
                     VerticalAlignment="Bottom"
                     Margin="{StaticResource Space24}"
                     Visibility="{Binding ToastService.IsVisible, Converter={StaticResource BoolToVisibility}}">
-                <TextBlock Text="{Binding ToastService.Message}"
-                           Style="{StaticResource Body}"
-                           FlowDirection="RightToLeft"
-                           TextWrapping="Wrap" />
+                <StackPanel>
+                    <TextBlock Text="{Binding ToastService.Message}"
+                               Style="{StaticResource Body}"
+                               FlowDirection="RightToLeft"
+                               TextWrapping="Wrap" />
+                    <Button Content="{Binding ToastService.ActionLabel}"
+                            Command="{Binding ToastService.ActionCommand}"
+                            Style="{StaticResource GhostButton}"
+                            HorizontalAlignment="Left"
+                            Padding="{StaticResource PillPadding}"
+                            FontSize="{StaticResource FontSizeCaption}"
+                            Margin="{StaticResource TopSpace8}"
+                            Visibility="{Binding ToastService.HasAction, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
             </Border>
         </Grid>
     </Grid>
