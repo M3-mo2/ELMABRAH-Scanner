@@ -1,0 +1,19 @@
+ELMABRAH Scanner — التشغيل
+
+1. انقر نقراً مزدوجاً على Elmabrah.App.exe.
+2. لا يحتاج التطبيق إلى مثبّت ولا إلى صلاحيات مسؤول.
+3. يلزم Microsoft .NET Framework 4.8. إن لم يكن مثبتاً فحمّله من:
+   https://dotnet.microsoft.com/download/dotnet-framework/net48
+4. أبقِ محتويات المجلد كاملة معاً؛ مكتبات Magick.NET الأصلية لنظامي 32 و64 بت
+   موجودة بجانب الملف التنفيذي.
+5. يعمل التطبيق دون اتصال بالإنترنت، ولا يعدّل ملف الأشعة الأصلي.
+
+ELMABRAH Scanner — Running
+
+1. Double-click Elmabrah.App.exe.
+2. No installer and no administrator rights are required.
+3. Microsoft .NET Framework 4.8 is required. If it is missing, install it from:
+   https://dotnet.microsoft.com/download/dotnet-framework/net48
+4. Keep the whole folder together; the native Magick.NET libraries for both
+   32-bit and 64-bit Windows ship next to the executable.
+5. The application works offline and never modifies the original radiograph.

@@ -1,0 +1,132 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build-test:
+    name: build-test
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', '**/*.sln') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Restore
+        run: dotnet restore Elmabrah.sln
+
+      - name: Build
+        run: dotnet build Elmabrah.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test tests/Elmabrah.Core.Tests -c Release --no-build --no-restore
+
+      - name: Publish portable
+        run: dotnet publish src/Elmabrah.App/Elmabrah.App.csproj -c Release -o dist/portable --no-restore
+
+      - name: Add RUNNING.txt
+        shell: pwsh
+        run: Copy-Item packaging/RUNNING.txt dist/portable/RUNNING.txt -Force
+
+      - name: Verify native libraries
+        shell: pwsh
+        run: |
+          $portable = "dist/portable"
+          Get-ChildItem -Path $portable | Select-Object Name
+          $required = @(
+            "Magick.NET-Q16-AnyCPU.dll",
+            "Magick.Native-Q16-x86.dll",
+            "Magick.Native-Q16-x64.dll"
+          )
+          foreach ($name in $required) {
+            $path = Join-Path $portable $name
+            if (-not (Test-Path -LiteralPath $path)) {
+              throw "Portable output is missing $name. A zip without the x86 and x64 natives can fail on Windows 7 with BadImageFormatException."
+            }
+          }
+          Write-Host "Native Magick.NET libraries for x86 and x64 are present."
+
+      - name: Zip portable
+        shell: pwsh
+        run: |
+          $zip = "dist/elmabrah-portable.zip"
+          if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
+          Compress-Archive -Path "dist/portable/*" -DestinationPath $zip
+
+      - name: Upload portable zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: elmabrah-portable
+          path: dist/elmabrah-portable.zip
+          if-no-files-found: error
+
+      - name: Upload exe and dependencies
+        uses: actions/upload-artifact@v4
+        with:
+          name: elmabrah-app
+          path: dist/portable/**
+          if-no-files-found: error
+
+  screenshots:
+    name: screenshots
+    needs: build-test
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', '**/*.sln') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Restore
+        run: dotnet restore Elmabrah.sln
+
+      - name: Render screenshots
+        run: dotnet run --project tools/Elmabrah.Shots -c Release --no-restore
+
+      - name: Leave committed screenshots alone
+        shell: pwsh
+        run: |
+          if (Test-Path -LiteralPath "docs/screenshots") {
+            Write-Host "docs/screenshots exists. This job uploads fresh images and commits nothing."
+          }
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: elmabrah-screenshots
+          path: shots/
+          if-no-files-found: error
