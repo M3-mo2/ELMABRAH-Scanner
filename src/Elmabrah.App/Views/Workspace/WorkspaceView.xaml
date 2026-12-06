@@ -676,7 +676,7 @@
                                    TextAlignment="Center" />
                         <ProgressBar Minimum="0"
                                      Maximum="100"
-                                     Value="{Binding ProcessProgress}"
+                                     Value="{Binding ProcessProgress, Mode=OneWay}"
                                      Height="{StaticResource ProgressHeight}"
                                      Foreground="{DynamicResource AccentBrush}"
                                      Background="{DynamicResource SurfaceAltBrush}"
