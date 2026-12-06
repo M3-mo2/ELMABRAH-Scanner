@@ -1,0 +1,23 @@
+# build output
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# nuget
+packages/
+*.nupkg
+
+# test + tooling
+TestResults/
+shots/
+*.log
+
+# os
+Thumbs.db
+.DS_Store
