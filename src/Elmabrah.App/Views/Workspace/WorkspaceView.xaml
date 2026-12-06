@@ -80,7 +80,7 @@
                         <Border x:Name="Root"
                                 Background="{DynamicResource SurfaceBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
-                                BorderThickness="{StaticResource StrokeThin}"
+                                BorderThickness="{StaticResource StrokeThinThickness}"
                                 CornerRadius="{StaticResource CornerRadiusControl}"
                                 Padding="{StaticResource Space8}"
                                 SnapsToDevicePixels="True">
@@ -109,7 +109,7 @@
             <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
             <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-            <Setter Property="BorderThickness" Value="{StaticResource StrokeThin}" />
+            <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
             <Setter Property="Padding" Value="12,6" />
             <Setter Property="Margin" Value="0,0,8,0" />
             <Setter Property="Cursor" Value="Hand" />
@@ -144,7 +144,7 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
             <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-            <Setter Property="BorderThickness" Value="{StaticResource StrokeThin}" />
+            <Setter Property="BorderThickness" Value="{StaticResource StrokeThinThickness}" />
             <Setter Property="Padding" Value="{StaticResource Space12}" />
             <Setter Property="Margin" Value="0,0,0,8" />
             <Setter Property="Cursor" Value="Hand" />
@@ -306,7 +306,7 @@
             <Border Grid.Column="0"
                     Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="{StaticResource StrokeThin}"
+                    BorderThickness="{StaticResource StrokeThinThickness}"
                     CornerRadius="{StaticResource CornerRadiusCard}"
                     Padding="{StaticResource Space8}"
                     Margin="0,0,0,0">
@@ -352,7 +352,7 @@
                                 <Grid Margin="{StaticResource TopSpace4}">
                                     <Border HorizontalAlignment="Left"
                                             CornerRadius="8"
-                                            BorderThickness="{StaticResource StrokeThin}"
+                                            BorderThickness="{StaticResource StrokeThinThickness}"
                                             Padding="8,2">
                                         <Border.Style>
                                             <Style TargetType="Border">
@@ -381,7 +381,7 @@
                                             MaxWidth="78"
                                             CornerRadius="8"
                                             BorderBrush="{DynamicResource AccentBrush}"
-                                            BorderThickness="{StaticResource StrokeThin}"
+                                            BorderThickness="{StaticResource StrokeThinThickness}"
                                             Background="{DynamicResource SurfaceBrush}"
                                             Padding="6,2"
                                             Visibility="{Binding HasOperatorBadge, Converter={StaticResource BoolToVisibility}}">
@@ -444,7 +444,7 @@
                             Margin="{StaticResource Space16}"
                             Background="{DynamicResource SurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="{StaticResource StrokeThin}"
+                            BorderThickness="{StaticResource StrokeThinThickness}"
                             CornerRadius="8"
                             Padding="10,4">
                         <TextBlock Text="{x:Static strings:Ar.Original}"
@@ -458,7 +458,7 @@
                             Margin="{StaticResource Space16}"
                             Background="{DynamicResource SurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="{StaticResource StrokeThin}"
+                            BorderThickness="{StaticResource StrokeThinThickness}"
                             CornerRadius="8"
                             Padding="10,4">
                         <TextBlock Text="{x:Static strings:Ar.Enhanced}"
@@ -586,7 +586,7 @@
                                                 <Border DockPanel.Dock="Left"
                                                         Background="{DynamicResource SurfaceAltBrush}"
                                                         BorderBrush="{DynamicResource AccentBrush}"
-                                                        BorderThickness="{StaticResource StrokeThin}"
+                                                        BorderThickness="{StaticResource StrokeThinThickness}"
                                                         CornerRadius="8"
                                                         Padding="8,2"
                                                         Margin="8,0,0,0"

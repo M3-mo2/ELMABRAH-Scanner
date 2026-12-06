@@ -1,54 +1,50 @@
 #!/usr/bin/env bash
 # Publish this repository to GitHub and let Actions build + photograph it.
 #
-#   GITHUB_TOKEN=ghp_xxx ./scripts/publish.sh [owner] [repo-name]
+#   GITHUB_TOKEN=ghp_xxx ./scripts/publish.sh [repo-name]
 #
-# The token needs the `repo` scope (classic) or "Contents: read/write" +
-# "Workflows: read/write" (fine-grained). Nothing secret is written to disk.
+# The token needs `repo` (classic) or Contents:read/write + Workflows:read/write (fine-grained).
+# Nothing secret is written into .git/config.
 set -euo pipefail
 
 TOKEN="${GITHUB_TOKEN:?set GITHUB_TOKEN first}"
-OWNER="${1:-M3-mo2}"
-NAME="${2:-elmabrah-scanner}"
+NAME="${1:-ELMABRAH-Scanner}"
 API="https://api.github.com"
 
+cd "$(dirname "$(readlink -f "$0")")/.."
+
 say() { printf '\n== %s\n' "$*"; }
+auth=(-H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json")
 
 say "who am I"
-ME=$(curl -sS -H "Authorization: Bearer $TOKEN" "$API/user")
-LOGIN=$(printf '%s' "$ME" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("login",""))')
-[ -n "$LOGIN" ] || { echo "token rejected: $ME"; exit 1; }
+LOGIN=$(curl -sS "${auth[@]}" "$API/user" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("login",""))')
+[ -n "$LOGIN" ] || { echo "token rejected"; exit 1; }
 echo "token belongs to: $LOGIN"
-[ "$LOGIN" = "$OWNER" ] || OWNER="$LOGIN"
 
-say "create $OWNER/$NAME (public)"
-curl -sS -o /tmp/repo.json -w "%{http_code}\n" -X POST \
-  -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
-  "$API/user/repos" \
-  -d "{\"name\":\"$NAME\",\"description\":\"ELMABRAH Scanner — radiograph enhancement for Windows 7\",\"private\":false,\"has_issues\":true,\"has_wiki\":false}"
-python3 - <<'PY'
-import json
-d=json.load(open('/tmp/repo.json'))
-print("repo:", d.get('full_name') or d.get('message'))
-PY
+say "repository $LOGIN/$NAME"
+CODE=$(curl -sS -o /tmp/repo.json -w "%{http_code}" "${auth[@]}" "$API/repos/$LOGIN/$NAME")
+if [ "$CODE" = "200" ]; then
+  echo "already exists — pushing into it"
+else
+  CODE=$(curl -sS -o /tmp/repo.json -w "%{http_code}" -X POST "${auth[@]}" "$API/user/repos" \
+    -d "{\"name\":\"$NAME\",\"description\":\"ELMABRAH Scanner - radiograph enhancement for Windows 7\",\"private\":false,\"has_issues\":true,\"has_wiki\":false}")
+  echo "create -> $CODE"
+  [ "$CODE" = "201" ] || { cat /tmp/repo.json; exit 1; }
+fi
 
 say "push"
-git remote remove origin 2>/dev/null || true
-git remote add origin "https://x-access-token:${TOKEN}@github.com/${OWNER}/${NAME}.git"
+BASE64="$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
 git branch -M main
-git push -u origin main
+git -c "http.extraheader=AUTHORIZATION: basic $BASE64" \
+    push --porcelain "https://github.com/$LOGIN/$NAME.git" main
 
-say "the workflow"
-sleep 5
-curl -sS -H "Authorization: Bearer $TOKEN" "$API/repos/$OWNER/$NAME/actions/runs?per_page=3" \
+say "workflows"
+sleep 8
+curl -sS "${auth[@]}" "$API/repos/$LOGIN/$NAME/actions/runs?per_page=3" \
   | python3 -c 'import json,sys
-d=json.load(sys.stdin)
-for r in d.get("workflow_runs", [])[:3]:
-    print(r["name"], r["status"], r["html_url"])'
+for r in json.load(sys.stdin).get("workflow_runs", [])[:3]:
+    print("  ", r["name"], r["status"], r["html_url"])'
 
-cat <<EOF
-
-Done. Watch it at: https://github.com/$OWNER/$NAME/actions
-Artefacts when green:  elmabrah-portable (the Win7 zip) and elmabrah-screenshots (PNGs).
-If the build is red, paste the failing step here and it will be fixed.
-EOF
+echo
+echo "https://github.com/$LOGIN/$NAME"
+echo "artefacts when green: elmabrah-portable (Win7 zip) and elmabrah-screenshots (PNGs)"
