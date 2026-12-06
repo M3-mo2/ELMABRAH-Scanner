@@ -1,0 +1,80 @@
+<UserControl x:Class="Elmabrah.App.Views.Onboarding.ResultView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:strings="clr-namespace:Elmabrah.App.Strings"
+             Background="{DynamicResource BackgroundBrush}">
+
+    <Grid Margin="{StaticResource WindowPadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="{StaticResource Space8}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="{x:Static strings:Ar.Original}"
+                               Style="{StaticResource Body}"
+                               FontWeight="SemiBold" />
+                    <Border Grid.Row="1"
+                            Background="{DynamicResource SurfaceAltBrush}"
+                            CornerRadius="{StaticResource CornerRadiusControl}"
+                            Margin="{StaticResource TopSpace12}"
+                            MinHeight="{StaticResource ResultImageMinHeight}">
+                        <Image Source="{Binding OriginalImage}"
+                               Stretch="Uniform"
+                               Margin="{StaticResource Space8}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="{StaticResource Space8}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="{x:Static strings:Ar.Enhanced}"
+                               Style="{StaticResource Body}"
+                               FontWeight="SemiBold" />
+                    <Border Grid.Row="1"
+                            Background="{DynamicResource SurfaceAltBrush}"
+                            CornerRadius="{StaticResource CornerRadiusControl}"
+                            Margin="{StaticResource TopSpace12}"
+                            MinHeight="{StaticResource ResultImageMinHeight}">
+                        <Image Source="{Binding EnhancedImage}"
+                               Stretch="Uniform"
+                               Margin="{StaticResource Space8}" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="1"
+                   Text="{x:Static strings:Ar.ResultFollowUp}"
+                   Style="{StaticResource Body}"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   Margin="{StaticResource TopSpace24}" />
+
+        <Button Grid.Row="2"
+                Content="{x:Static strings:Ar.Continue}"
+                Style="{StaticResource PrimaryButton}"
+                Command="{Binding FinishCommand}"
+                HorizontalAlignment="Center"
+                MinWidth="{StaticResource PrimaryButtonMinWidth}"
+                Margin="{StaticResource TopSpace16}" />
+    </Grid>
+</UserControl>

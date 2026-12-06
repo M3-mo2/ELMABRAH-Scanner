@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Elmabrah.Core.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87831e086551e49a983ce2ebb73c323d79a56cbd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bfd6d4cbef8070c64ccd8f7b9bb3c92c7fea8c70")]
 [assembly: System.Reflection.AssemblyProductAttribute("Elmabrah.Core.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Elmabrah.Core.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

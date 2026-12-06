@@ -1,0 +1,34 @@
+<Window x:Class="Elmabrah.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:strings="clr-namespace:Elmabrah.App.Strings"
+        Title="{x:Static strings:Ar.AppName}"
+        Width="1280"
+        Height="820"
+        MinWidth="1040"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Language="ar-SA"
+        FontFamily="{DynamicResource AppFontFamily}"
+        Background="{DynamicResource BackgroundBrush}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <Grid FlowDirection="RightToLeft">
+        <ContentControl Content="{Binding CurrentPage}" />
+
+        <Grid FlowDirection="LeftToRight" IsHitTestVisible="False">
+            <Border Style="{StaticResource Toast}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Bottom"
+                    Margin="{StaticResource Space24}"
+                    Visibility="{Binding ToastService.IsVisible, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{Binding ToastService.Message}"
+                           Style="{StaticResource Body}"
+                           FlowDirection="RightToLeft"
+                           TextWrapping="Wrap" />
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

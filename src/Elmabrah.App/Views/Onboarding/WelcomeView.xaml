@@ -1,0 +1,35 @@
+<UserControl x:Class="Elmabrah.App.Views.Onboarding.WelcomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:strings="clr-namespace:Elmabrah.App.Strings"
+             Background="{DynamicResource BackgroundBrush}">
+
+    <Grid Margin="{StaticResource WindowPadding}">
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MaxWidth="{StaticResource ContentMaxWidth}">
+
+            <TextBlock Text="{x:Static strings:Ar.AppName}"
+                       Style="{StaticResource Display}"
+                       TextAlignment="Center" />
+
+            <TextBlock Text="{x:Static strings:Ar.WelcomeParagraph}"
+                       Style="{StaticResource Body}"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       Margin="{StaticResource TopSpace24}" />
+
+            <TextBlock Text="{x:Static strings:Ar.WelcomeCredit}"
+                       Style="{StaticResource Caption}"
+                       TextAlignment="Center"
+                       Margin="{StaticResource TopSpace24}" />
+
+            <Button Content="{x:Static strings:Ar.Continue}"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding ContinueCommand}"
+                    HorizontalAlignment="Center"
+                    MinWidth="{StaticResource PrimaryButtonMinWidth}"
+                    Margin="{StaticResource TopSpace24}" />
+        </StackPanel>
+    </Grid>
+</UserControl>
