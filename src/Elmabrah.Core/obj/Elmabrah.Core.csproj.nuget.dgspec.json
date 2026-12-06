@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/zerops/elmabrah/src/Elmabrah.Core/Elmabrah.Core.csproj": {}
+  },
+  "projects": {
+    "/home/zerops/elmabrah/src/Elmabrah.Core/Elmabrah.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/zerops/elmabrah/src/Elmabrah.Core/Elmabrah.Core.csproj",
+        "projectName": "Elmabrah.Core",
+        "projectPath": "/home/zerops/elmabrah/src/Elmabrah.Core/Elmabrah.Core.csproj",
+        "packagesPath": "/home/zerops/.nuget/packages/",
+        "outputPath": "/home/zerops/elmabrah/src/Elmabrah.Core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/zerops/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netstandard2.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netstandard2.0": {
+            "targetAlias": "netstandard2.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "netstandard2.0": {
+          "targetAlias": "netstandard2.0",
+          "dependencies": {
+            "Magick.NET-Q16-AnyCPU": {
+              "target": "Package",
+              "version": "[14.17.2, )"
+            },
+            "NETStandard.Library": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "/home/zerops/.dotnet/sdk/8.0.428/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "runtimeTarget": {
+    "name": ".NETStandard,Version=v2.0/",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETStandard,Version=v2.0": {},
+    ".NETStandard,Version=v2.0/": {
+      "Elmabrah.Core/1.0.0": {
+        "dependencies": {
+          "Magick.NET-Q16-AnyCPU": "14.17.2",
+          "NETStandard.Library": "2.0.3"
+        },
+        "runtime": {
+          "Elmabrah.Core.dll": {}
+        }
+      },
+      "Magick.NET-Q16-AnyCPU/14.17.2": {
+        "dependencies": {
+          "Magick.NET.Core": "14.17.2"
+        },
+        "runtime": {
+          "lib/netstandard20/Magick.NET-Q16-AnyCPU.dll": {
+            "assemblyVersion": "14.17.0.0",
+            "fileVersion": "14.17.2.0"
+          }
+        }
+      },
+      "Magick.NET.Core/14.17.2": {
+        "runtime": {
+          "lib/netstandard20/Magick.NET.Core.dll": {
+            "assemblyVersion": "14.17.0.0",
+            "fileVersion": "14.17.2.0"
+          }
+        }
+      },
+      "Microsoft.NETCore.Platforms/1.1.0": {},
+      "NETStandard.Library/2.0.3": {
+        "dependencies": {
+          "Microsoft.NETCore.Platforms": "1.1.0"
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Elmabrah.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Magick.NET-Q16-AnyCPU/14.17.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LpptGd6eztEClO8eMHXiLf/XhYF37BJdreGIo+QZSzAjYkb6MkKcO888/zjKSbVHHk5M3BPSjICznZTTiYLO5w==",
+      "path": "magick.net-q16-anycpu/14.17.2",
+      "hashPath": "magick.net-q16-anycpu.14.17.2.nupkg.sha512"
+    },
+    "Magick.NET.Core/14.17.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KKvR6eBUcfgkZpfHfN/UKRcK/FjHW6NXXoRRf5HJdhFk5bYLEEFuKu6op0zfNo6Msah51Yw42p599pz3A0CDQQ==",
+      "path": "magick.net.core/14.17.2",
+      "hashPath": "magick.net.core.14.17.2.nupkg.sha512"
+    },
+    "Microsoft.NETCore.Platforms/1.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kz0PEW2lhqygehI/d6XsPCQzD7ff7gUJaVGPVETX611eadGsA3A877GdSlU0LRVMCTH/+P3o2iDTak+S08V2+A==",
+      "path": "microsoft.netcore.platforms/1.1.0",
+      "hashPath": "microsoft.netcore.platforms.1.1.0.nupkg.sha512"
+    },
+    "NETStandard.Library/2.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-st47PosZSHrjECdjeIzZQbzivYBJFv6P2nv4cj2ypdI204DO+vZ7l5raGMiX4eXMJ53RfOIg+/s4DHVZ54Nu2A==",
+      "path": "netstandard.library/2.0.3",
+      "hashPath": "netstandard.library.2.0.3.nupkg.sha512"
+    }
+  }
+}
