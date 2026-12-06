@@ -89,6 +89,26 @@ jobs:
           path: dist/portable/**
           if-no-files-found: error
 
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path -LiteralPath $iscc)) { throw "ISCC.exe not found at $iscc" }
+          & $iscc "packaging\installer.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with $LASTEXITCODE" }
+          if (-not (Test-Path -LiteralPath "dist\ELMABRAH-Scanner-Setup.exe")) { throw "installer was not produced" }
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: elmabrah-setup
+          path: dist/ELMABRAH-Scanner-Setup.exe
+          if-no-files-found: error
+
   screenshots:
     name: screenshots
     needs: build-test
